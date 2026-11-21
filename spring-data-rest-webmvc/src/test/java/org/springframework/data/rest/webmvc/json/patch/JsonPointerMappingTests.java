@@ -15,8 +15,12 @@
  */
 package org.springframework.data.rest.webmvc.json.patch;
 
+import static com.fasterxml.jackson.annotation.JsonProperty.Access.*;
+import static org.assertj.core.api.Assertions.*;
+
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,6 +32,7 @@ import org.springframework.data.rest.webmvc.json.PersistentEntitiesBindContextFa
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
@@ -44,6 +49,9 @@ public class JsonPointerMappingTests {
 
 		KeyValueMappingContext<?, ?> context = new KeyValueMappingContext<>();
 		context.getPersistentEntity(Sample.class);
+		context.getPersistentEntity(WithReadOnlyEmbedded.class);
+		context.getPersistentEntity(AuditInfo.class);
+		context.getPersistentEntity(WithReadOnlyCollection.class);
 
 		PersistentEntities entities = new PersistentEntities(Arrays.asList(context));
 		BindContextFactory factory = new PersistentEntitiesBindContextFactory(entities,
@@ -63,9 +71,49 @@ public class JsonPointerMappingTests {
 		verifier.forRead("/collection/27/firstname", Sample.class);
 	}
 
+	@Test // GH-2570
+	void forWriteRejectsPathThroughReadOnlyEmbedded() {
+		assertThatExceptionOfType(PatchException.class)
+				.isThrownBy(() -> verifier.forWrite("/audit/createdBy", WithReadOnlyEmbedded.class));
+	}
+
+	@Test // GH-2570
+	void forWriteRejectsCollectionAppendOnReadOnlyCollection() {
+		assertThatExceptionOfType(PatchException.class)
+				.isThrownBy(() -> verifier.forWrite("/roles/-", WithReadOnlyCollection.class));
+	}
+
+	@Test // GH-2570
+	void forWriteRejectsCollectionIndexOnReadOnlyCollection() {
+		assertThatExceptionOfType(PatchException.class)
+				.isThrownBy(() -> verifier.forWrite("/roles/0", WithReadOnlyCollection.class));
+	}
+
+	@Test // GH-2570
+	void forReadStillAllowsPathThroughReadOnlyEmbedded() {
+		verifier.forRead("/audit/createdBy", WithReadOnlyEmbedded.class);
+	}
+
 	@JsonAutoDetect(fieldVisibility = Visibility.ANY)
 	static class Sample {
 		String firstname;
 		Collection<Sample> collection;
+	}
+
+	@JsonAutoDetect(fieldVisibility = Visibility.ANY)
+	static class WithReadOnlyEmbedded {
+		String name;
+		@JsonProperty(access = READ_ONLY) AuditInfo audit;
+	}
+
+	@JsonAutoDetect(fieldVisibility = Visibility.ANY)
+	static class AuditInfo {
+		String createdBy;
+	}
+
+	@JsonAutoDetect(fieldVisibility = Visibility.ANY)
+	static class WithReadOnlyCollection {
+		String name;
+		@JsonProperty(access = READ_ONLY) List<String> roles;
 	}
 }
