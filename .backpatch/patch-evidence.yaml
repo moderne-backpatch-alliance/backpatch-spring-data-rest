@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 4.3.13.1-backpatch-00001
+release: 4.3.13.1-backpatch-00002
 baseline: v4.3.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-41728
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-rest-webmvc
-    note: New in this release; ported onto 4.3.13; fixed at 4.3.13.1-backpatch-00001 (backpatch-spring-data-rest@bff9b83).
+    note: Carried from 4.3.13.1-backpatch-00001; ported onto 4.3.13; fixed at 4.3.13.1-backpatch-00001 (backpatch-spring-data-rest@bff9b83).
+  - cve: CVE-2026-41729
+    upstream_fix_url: https://github.com/spring-projects/spring-data-rest/commit/9ba7da5cc686f22e2ce51e5740afc48b9b03621f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41729
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-rest/commit/ed1b0ed
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-rest-webmvc
+    note: New in this release; ported onto 4.3.13; fixed at 4.3.13.1-backpatch-00002 (backpatch-spring-data-rest@ed1b0ed).
 tests:
-  commit: bff9b83dfdda8b85ac2bfca56c60824630010a0e
+  commit: ed1b0ed3b34673b9c64ac1730962a6d730f6a13b
   command: mvn -B -T1 -pl spring-data-rest-webmvc -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: spring-data-rest-webmvc-4.3.13.1-backpatch-00001-tests.zip
-  report_sha256: 67acd4e377d282a993b3240bfef31f1fde9f590d9f868e73de24eacdf9932f10
+  report: spring-data-rest-webmvc-4.3.13.1-backpatch-00002-tests.zip
+  report_sha256: 359148183eb32178e8c16db9584eb06ca1712999021e691331d3d82a779ed237
   result: pass
-  note: 459 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: "479 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Verified (lanes/results/pp-springdatarest43-41729/report2, re-port on 41728's tip 564d399950, tip 6de62754): with JsonPointerMapping.java and SpelPath.java reverted JsonPointerMappingTests, ReplaceOperationTests and SpelPathUnitTests ran 42 with 16 failures; with the fix 42 run, 0 failures; webmvc suite 330 run, 0 failures. Upstream fix 9ba7da5cc6 (resolved with git)."
