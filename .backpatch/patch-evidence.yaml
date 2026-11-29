@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 4.5.13.1-backpatch-00001
+baseline: v4.5.13+backpatch.baseline
+fixes:
+  - cve: CVE-2026-47849
+    upstream_fix_url: https://github.com/spring-projects/spring-data-rest/commit/cb2df4edc19cbb53a6affc6ef72ca1cc9aa2e0ce
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47849
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-rest/commit/921cb85
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-rest-webmvc
+    note: New in this release; ported onto 4.5.13; fixed at 4.5.13.1-backpatch-00001 (backpatch-spring-data-rest@921cb85).
+tests:
+  commit: 921cb85be72bf4c8dd021c0ee152c02bb27f302a
+  command: mvn -B -T1 -Pit -pl spring-data-rest-core,spring-data-rest-webmvc -am -Dmaven.javadoc.skip=true -Dossindex.skip=true -pl spring-data-rest-tests/spring-data-rest-tests-mongodb,spring-data-rest-tests/spring-data-rest-tests-jpa -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
+  report: spring-data-rest-webmvc-4.5.13.1-backpatch-00001-tests.zip
+  report_sha256: 0084d611c3e2608ea5ad72939a70d3ed3e1f02cc44f44d29998094064b2d40d4
+  result: pass
+  note: 689 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 4.5.13 jar names Build-Jdk-Spec 17).
