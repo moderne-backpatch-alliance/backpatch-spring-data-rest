@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.6.10.1-backpatch-00009
+release: 3.6.10.1-backpatch-00010
 baseline: v3.6.10+backpatch.baseline
 fixes:
   - cve: CVE-2026-41716
@@ -74,12 +74,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-rest-webmvc
-    note: New in this release; ported onto 3.6.10; fixed at 3.6.10.1-backpatch-00009 (backpatch-spring-data-rest@08a5787).
+    note: Carried from 3.6.10.1-backpatch-00009; ported onto 3.6.10; fixed at 3.6.10.1-backpatch-00009 (backpatch-spring-data-rest@08a5787).
+  - cve: CVE-2026-41730
+    upstream_fix_url: https://github.com/spring-projects/spring-data-rest/commit/1515a5b46bcd3b8ac8b0a73d1d9f6cfa8b8e300f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41730
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-rest/commit/205c1cb
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-rest-webmvc
+    note: New in this release; ported onto 3.6.10; fixed at 3.6.10.1-backpatch-00010 (backpatch-spring-data-rest@205c1cb).
 tests:
-  commit: 08a5787089156d9a2ad622a6b0249e96950c0304
+  commit: 205c1cbd8df7e10fe2eb4f14e1c8ff51b2a7a1c6
   command: mvn -B -T1 -Pit -pl spring-data-rest-core,spring-data-rest-webmvc,spring-data-rest-tests/spring-data-rest-tests-jpa,spring-data-rest-tests/spring-data-rest-tests-mongodb -am -Dmaven.javadoc.skip=true -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-data-rest-webmvc-3.6.10.1-backpatch-00009-tests.zip
-  report_sha256: 309263bcca2e74c84e8b375f0756e788ee23b624ac98c66d56a2350f8914058c
+  report: spring-data-rest-webmvc-3.6.10.1-backpatch-00010-tests.zip
+  report_sha256: 424eb5a2af8620fc94c12bc4467006a0e002717d6635ab113ac3105c0fa46fbd
   result: pass
-  note: 647 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
+  note: 653 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors.
